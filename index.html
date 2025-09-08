@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmicCat - The Ultimate Space Adventure Meme Coin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --space-blue: #0B0B2D;
+            --neon-purple: #8A2BE2;
+            --cosmic-pink: #FF2A6D;
+            --starlight: #00E0FF;
+            --nebula: #4D00FC;
+            --light: #ffffff;
+            --twitter-blue: #1DA1F2;
+            --gradient: linear-gradient(90deg, var(--neon-purple), var(--cosmic-pink));
+            --space-gradient: linear-gradient(to bottom, #020111 0%, #1B1B3A 40%, #2A2A48 100%);
+            --cat-nose: #FF69B4;
+            --cat-ears: #FF3366;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--space-gradient);
+            color: var(--light);
+            overflow-x: hidden;
+            font-family: 'Space Grotesk', sans-serif;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 42, 109, 0.15) 0%, transparent 20%);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+        
+        /* Cosmic Cat Animation */
+        .cosmic-cat {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 120px;
+            height: 120px;
+            z-index: 999;
+            cursor: pointer;
+            transform-origin: center;
+            transition: all 0.5s ease;
+        }
+        
+        .cosmic-cat:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .cat-body {
+            position: absolute;
+            width: 100px;
+            height: 70px;
+            background: var(--neon-purple);
+            border-radius: 50% 50% 40% 40%;
+            top: 30px;
+            left: 10px;
+            background: linear-gradient(45deg, var(--neon-purple), var(--cosmic-pink));
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.7);
+            overflow: hidden;
+        }
+        
+        .cat-body::before {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 20px;
+            background: white;
+            top: 20px;
+            left: 30px;
+            border-radius: 10px;
+        }
+        
+        .cat-head {
+            position: absolute;
+            width: 70px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--neon-purple), var(--cosmic-pink));
+            border-radius: 50%;
+            top: 0;
+            left: 25px;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.7);
+        }
+        
+        .cat-ears {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 25px solid var(--cat-ears);
+            top: -15px;
+            z-index: -1;
+        }
+        
+        .cat-ear-left {
+            left: 10px;
+            transform: rotate(-20deg);
+        }
+        
+        .cat-ear-right {
+            right: 10px;
+            transform: rotate(20deg);
+        }
+        
+        .cat-eyes {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: var(--starlight);
+            border-radius: 50%;
+            top: 25px;
+            box-shadow: 0 0 10px var(--starlight);
+            animation: blink 4s infinite;
+        }
+        
+        .cat-eye-left {
+            left: 15px;
+        }
+        
+        .cat-eye-right {
+            right: 15px;
+        }
+        
+        .cat-nose {
+            position: absolute;
+            width: 12px;
+            height: 8px;
+            background: var(--cat-nose);
+            border-radius: 50%;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .cat-mouth {
+            position: absolute;
+            width: 20px;
+            height: 5px;
+            background: white;
+            border-radius: 50%;
+            top: 48px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes blink {
+            0%, 95%, 98%, 100% { transform: scaleY(1); }
+            96%, 99% { transform: scaleY(0.1); }
+        }
+        
+        header {
+            background: rgba(11, 11, 45, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(138, 43, 226, 0.3);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-img::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(transparent, transparent, transparent, var(--starlight));
+            animation: rotate 4s linear infinite;
+        }
+        
+        .logo-img::after {
+            content: '🐱';
+            position: absolute;
+            background: var(--space-blue);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--light);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--starlight);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        .twitter-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(29, 161, 242, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .twitter-header:hover {
+            background: rgba(29, 161, 242, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem 0;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h2 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #cccccc;
+            line-height: 1.6;
+        }
+        
+        .tagline {
+            font-style: italic;
+            color: var(--starlight);
+            margin: 2rem 0;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px rgba(0, 224, 255, 0.7);
+        }
+        
+        .token-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            min-width: 200px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .stat:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.3);
+            border-color: var(--neon-purple);
+        }
+        
+        .stat h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--starlight);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.3);
+            margin: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.5);
+        }
+        
+        .btn-twitter {
+            background: var(--twitter-blue);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-twitter:hover {
+            background: #0d8bd9;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(29, 161, 242, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--neon-purple);
+            color: var(--neon-purple);
+        }
+        
+        .btn-outline:hover {
+            background: var(--neon-purple);
+            color: white;
+        }
+        
+        .features {
+            padding: 5rem 0;
+            background: rgba(11, 11, 45, 0.7);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: var(--light);
+        }
+        
+        .section-title span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-color: var(--neon-purple);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--starlight);
+        }
+        
+        .feature-card p {
+            color: #cccccc;
+            line-height: 1.6;
+        }
+        
+        .tokenomics {
+            padding: 5rem 0;
+            background: rgba(11, 11, 45, 0.9);
+        }
+        
+        .tokenomics-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .chart-container {
+            margin: 3rem 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .chart-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .chart {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            background: conic-gradient(
+                var(--neon-purple) 0% 40%,
+                var(--cosmic-pink) 40% 70%,
+                var(--starlight) 70% 85%,
+                var(--nebula) 85% 100%
+            );
+            position: relative;
+        }
+        
+        .chart::before {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: var(--space-blue);
+            border-radius: 50%;
+        }
+        
+        .chart span {
+            position: relative;
+            z-index: 1;
+            font-size: 1.5rem;
+        }
+        
+        .chart-item p {
+            font-weight: 600;
+            color: var(--light);
+        }
+        
+        .how-to-buy {
+            padding: 5rem 0;
+            background: rgba(11, 11, 45, 0.7);
+        }
+        
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-purple);
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .step h3 {
+            color: var(--starlight);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .step p {
+            color: #cccccc;
+            line-height: 1.6;
+        }
+        
+        .community {
+            padding: 5rem 0;
+            background: rgba(11, 11, 45, 0.9);
+            text-align: center;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .social-link {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .social-link-twitter {
+            background: rgba(29, 161, 242, 0.1);
+            border-color: rgba(29, 161, 242, 0.3);
+        }
+        
+        .social-link:hover {
+            transform: translateY(-5px);
+            background: var(--gradient);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .social-link-twitter:hover {
+            background: var(--twitter-blue);
+        }
+        
+        footer {
+            background-color: var(--space-blue);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .disclaimer {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #cccccc;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(11, 11, 45, 0.95);
+                padding: 1rem;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .header-content {
+                flex-direction: row;
+            }
+            
+            .token-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stat {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .twitter-header {
+                padding: 0.3rem 0.8rem;
+                font-size: 0.9rem;
+            }
+            
+            .twitter-header span {
+                display: none;
+            }
+        }
+        
+        /* Meme styles */
+        .meme-element {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        .meme-1 {
+            top: 20%;
+            left: 5%;
+        }
+        
+        .meme-2 {
+            top: 40%;
+            right: 10%;
+        }
+        
+        .meme-3 {
+            bottom: 30%;
+            left: 15%;
+        }
+        
+        .meme-4 {
+            bottom: 20%;
+            right: 15%;
+        }
+        
+        .solana-badge {
+            display: inline-block;
+            background: var(--gradient);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 1rem;
+            vertical-align: middle;
+        }
+        
+        .contract-address {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            font-family: monospace;
+            word-break: break-all;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .copy-btn {
+            background: var(--gradient);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 0.5rem;
+            font-size: 0.8rem;
+        }
+        
+        .mission-tracker {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        .progress-bar {
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 15px;
+            width: 0;
+            transition: width 2s ease-in-out;
+        }
+        
+        .mission-text {
+            font-size: 1.2rem;
+            color: var(--starlight);
+            margin-top: 1rem;
+        }
+        
+        .countdown {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .countdown-unit {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+        
+        .countdown-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--starlight);
+        }
+        
+        .countdown-label {
+            font-size: 0.8rem;
+            color: #cccccc;
+        }
+        
+        .emotional-trigger {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .emotional-trigger::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .twitter-section {
+            background: rgba(29, 161, 242, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            text-align: center;
+            border: 1px solid rgba(29, 161, 242, 0.2);
+        }
+        
+        .twitter-section h2 {
+            color: var(--twitter-blue);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .tweet-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .tweet-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .tweet-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .tweet-author {
+            font-weight: bold;
+        }
+        
+        .tweet-handle {
+            color: var(--starlight);
+        }
+        
+        .tweet-content {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .tweet-actions {
+            display: flex;
+            gap: 1rem;
+            color: #888;
+        }
+        
+        .tweet-actions i {
+            margin-right: 0.3rem;
+        }
+        
+        .urgency-banner {
+            background: linear-gradient(90deg, var(--cosmic-pink), var(--nebula));
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 2rem 0;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        /* New Elements for 2025 */
+        .airdrop-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .airdrop-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            animation: shine 4s infinite;
+        }
+        
+        .partnerships {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .partner-logo {
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .partner-logo:hover {
+            transform: translateY(-5px);
+            border-color: var(--starlight);
+        }
+        
+        .reward-system {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .reward-cards {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .reward-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            width: 200px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .reward-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--cosmic-pink);
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars background -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Meme elements in the background -->
+    <div class="meme-element meme-1">🚀</div>
+    <div class="meme-element meme-2">🌕</div>
+    <div class="meme-element meme-3">👨‍🚀</div>
+    <div class="meme-element meme-4">🐱</div>
+    
+    <!-- Cosmic Cat Animation -->
+    <div class="cosmic-cat" onclick="buyNow()">
+        <div class="cat-head">
+            <div class="cat-ears cat-ear-left"></div>
+            <div class="cat-ears cat-ear-right"></div>
+            <div class="cat-eyes cat-eye-left"></div>
+            <div class="cat-eyes cat-eye-right"></div>
+            <div class="cat-nose"></div>
+            <div class="cat-mouth"></div>
+        </div>
+        <div class="cat-body"></div>
+    </div>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-img"></div>
+                    <h1>CosmicCat</h1>
+                </div>
+                <nav>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <ul id="navMenu">
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#tokenomics">Tokenomics</a></li>
+                        <li><a href="#how-to-buy">How to Buy</a></li>
+                        <li><a href="#community">Community</a></li>
+                        <li>
+                            <a href="https://x.com/CoinCosmiccat?t=AhQuj219EpIFiqYw9J6Vig&s=09" class="twitter-header" target="_blank">
+                                <i class="fab fa-twitter"></i>
+                                <span>Follow Us</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h2>CosmicCat: To the Moon and Beyond! 🚀</h2>
+                <p>The first community-powered space exploration meme coin with a real mission!</p>
+                
+                <div class="tagline">
+                    "We're not just going to the moon—we're building the rocket together!"
+                </div>
+                
+                <div class="emotional-trigger">
+                    <h3>Join the Cosmic Adventure! 🌌</h3>
+                    <p>Be part of the first meme coin that's actually going to space. Literally.</p>
+                </div>
+                
+                <div class="urgency-banner">
+                    <h3>🚀 LIMITED TIME OFFER: Early buyers get bonus tokens! 🚀</h3>
+                </div>
+                
+                <div class="token-stats">
+                    <div class="stat">
+                        <h3>1B</h3>
+                        <p>Total Supply</p>
+                    </div>
+                    <div class="stat">
+                        <h3>0%</h3>
+                        <p>Pre-sale</p>
+                    </div>
+                    <div class="stat">
+                        <h3>100%</h3>
+                        <p>Community Driven</p>
+                    </div>
+                </div>
+                
+                <div class="countdown">
+                    <h3>Launch Countdown</h3>
+                    <div class="countdown-timer">
+                        <div class="countdown-unit">
+                            <div class="countdown-value" id="days">00</div>
+                            <div class="countdown-label">Days</div>
+                        </div>
+                        <div class="countdown-unit">
+                            <div class="countdown-value" id="hours">00</div>
+                            <div class="countdown-label">Hours</div>
+                        </div>
+                        <div class="countdown-unit">
+                            <div class="countdown-value" id="minutes">00</div>
+                            <div class="countdown-label">Minutes</div>
+                        </div>
+                        <div class="countdown-unit">
+                            <div class="countdown-value" id="seconds">00</div>
+                            <div class="countdown-label">Seconds</div>
+                        </div>
+                    </div>
+                    <p>Until our next milestone achievement!</p>
+                </div>
+                
+                <div class="mission-tracker">
+                    <h3>Community Mission Progress</h3>
+                    <div class="progress-bar">
+                        <div class="progress" id="missionProgress"></div>
+                    </div>
+                    <div class="mission-text" id="missionText">Phase 1: Launch Preparation - 65% Complete</div>
+                </div>
+                
+                <div class="contract-address">
+                    Contract Address: C0SM1CC4T5oL4n4C0ntr4c7Addr355
+                    <button class="copy-btn" onclick="copyContract()">Copy</button>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#how-to-buy" class="btn">Buy Now</a>
+                    <a href="https://x.com/CoinCosmiccat?t=AhQuj219EpIFiqYw9J6Vig&s=09" class="btn btn-twitter" target="_blank">
+                        <i class="fab fa-twitter"></i> Follow on X
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="about" class="features">
+        <div class="container">
+            <h2 class="section-title">Why <span>CosmicCat</span> is Different</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-users"></i></div>
+                    <h3>100% Community Governed</h3>
+                    <p>No pre-sale, no VC allocations. Every holder gets voting rights on project decisions and fund allocation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Real Space Mission</h3>
+                    <p>5% of transactions fund an actual CubeSat launch. We're literally sending a CosmicCat to space!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-gem"></i></div>
+                    <h3>NFT Rewards</h3>
+                    <p>Top contributors earn limited edition CosmicCat astronaut NFTs with special utilities.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-medal"></i></div>
+                    <h3>Milestone Rewards</h3>
+                    <p>Celebrate community achievements with token burns, NFT airdrops, and exclusive events.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3>Charity Allocation</h3>
+                    <p>2% of all transactions support STEM education programs to inspire future space explorers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Auto-Rewards</h3>
+                    <p>Holders automatically earn rewards from transaction fees while supporting our space mission.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="twitter-section">
+        <div class="container">
+            <h2><i class="fab fa-twitter"></i> Latest from CosmicCat on X</h2>
+            
+            <div class="tweet-card">
+                <div class="tweet-header">
+                    <div class="tweet-avatar">🐱</div>
+                    <div>
+                        <div class="tweet-author">CosmicCat Coin</div>
+                        <div class="tweet-handle">@CoinCosmiccat</div>
+                    </div>
+                </div>
+                <div class="tweet-content">
+                    We're excited to announce that CosmicCat has reached 10,000 holders! 🎉 
+                    Thank you to our amazing community for your support. #CosmicCat #ToTheMoon 🚀
+                </div>
+                <div class="tweet-actions">
+                    <span><i class="far fa-heart"></i> 243</span>
+                    <span><i class="far fa-retweet"></i> 87</span>
+                    <span><i class="far fa-comment"></i> 42</span>
+                </div>
+            </div>
+            
+            <div class="tweet-card">
+                <div class="tweet-header">
+                    <div class="tweet-avatar">🐱</div>
+                    <div>
+                        <div class="tweet-author">CosmicCat Coin</div>
+                        <div class="tweet-handle">@CoinCosmiccat</div>
+                    </div>
+                </div>
+                <div class="tweet-content">
+                    Our NFT collection is coming soon! Holders of CosmicCat tokens will get early access. 
+                    Stay tuned for more details. #NFT #CosmicCatNFT 🌌
+                </div>
+                <div class="tweet-actions">
+                    <span><i class="far fa-heart"></i> 187</span>
+                    <span><i class="far fa-retweet"></i> 52</span>
+                    <span><i class="far fa-comment"></i> 31</span>
+                </div>
+            </div>
+            
+            <a href="https://x.com/CoinCosmiccat?t=AhQuj219EpIFiqYw9J6Vig&s=09" class="btn btn-twitter" target="_blank">
+                <i class="fab fa-twitter"></i> Follow Us on X for Updates
+            </a>
+        </div>
+    </section>
+
+    <!-- New Airdrop Section for 2025 -->
+    <section class="airdrop-section">
+        <div class="container">
+            <h2 class="section-title">CosmicCat <span>Airdrop</span> Event</h2>
+            <p>Join our exclusive airdrop program and earn free CosmicCat tokens!</p>
+            
+            <div class="reward-system">
+                <h3>How to Participate:</h3>
+                <div class="reward-cards">
+                    <div class="reward-card">
+                        <div class="feature-icon"><i class="fab fa-twitter"></i></div>
+                        <h4>Follow on X</h4>
+                        <p>Follow our X account and retweet pinned post</p>
+                    </div>
+                    <div class="reward-card">
+                        <div class="feature-icon"><i class="fab fa-telegram"></i></div>
+                        <h4>Join Telegram</h4>
+                        <p>Join our Telegram community</p>
+                    </div>
+                    <div class="reward-card">
+                        <div class="feature-icon"><i class="fas fa-users"></i></div>
+                        <h4>Invite Friends</h4>
+                        <p>Earn more tokens for each referral</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="urgency-banner">
+                <h3>🪂 AIRDROP ENDS IN 7 DAYS - DON'T MISS OUT! 🪂</h3>
+            </div>
+            
+            <a href="#" class="btn">Join Airdrop Now</a>
+        </div>
+    </section>
+    
+    <section id="tokenomics" class="tokenomics">
+        <div class="container">
+            <div class="tokenomics-content">
+                <h2 class="section-title">Tokenomics <span class="solana-badge">SOLANA</span></h2>
+                <p>Total Supply: 1,000,000,000 COSMIC</p>
+                
+                <div class="chart-container">
+                    <div class="chart-item">
+                        <div class="chart"><span>80%</span></div>
+                        <p>Fair Launch</p>
+                    </div>
+                    <div class="chart-item">
+                        <div class="chart"><span>10%</span></div>
+                        <p>Liquidity</p>
+                    </div>
+                    <div class="chart-item">
+                        <div class="chart"><span>5%</span></div>
+                        <p>Space Mission</p>
+                    </div>
+                    <div class="chart-item">
+                        <div class="chart"><span>5%</span></div>
+                        <p>Team & Development</p>
+                    </div>
+                </div>
+                
+                <p>Transaction Tax: 8% (5% to space mission fund, 2% to holders, 1% to liquidity)</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="how-to-buy" class="how-to-buy">
+        <div class="container">
+            <h2 class="section-title">How to Join the <span>CosmicCat</span> Mission</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create a Wallet</h3>
+                    <p>Download Phantom or Solflare and create your Solana wallet. Fund it with SOL.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Go to Raydium</h3>
+                    <p>Connect your wallet to Raydium, the leading DEX on Solana.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Swap SOL for COSMIC</h3>
+                    <p>Swap your SOL for CosmicCat tokens using our contract address.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Join Our Community</h3>
+                    <p>Connect with fellow space enthusiasts and help guide our mission!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="community" class="community">
+        <div class="container">
+            <h2 class="section-title">Join Our <span>Space Community</span></h2>
+            <p>Be part of our growing community of CosmicCat enthusiasts and space explorers!</p>
+            
+            <div class="social-links">
+                <a href="https://x.com/CoinCosmiccat?t=AhQuj219EpIFiqYw9J6Vig&s=09" class="social-link social-link-twitter" target="_blank">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-reddit"></i></a>
+            </div>
+            
+            <div class="urgency-banner">
+                <h3>🐱 DON'T MISS OUT - JOIN THE COSMIC REVOLUTION! 🐱</h3>
+                <p>Early investors will be rewarded with exclusive NFTs and bonus tokens!</p>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-img"></div>
+                <h1>CosmicCat</h1>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://x.com/CoinCosmiccat?t=AhQuj219EpIFiqYw9J6Vig&s=09" class="social-link social-link-twitter" target="_blank">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-reddit"></i></a>
+            </div>
+            
+            <div class="disclaimer">
+                <p><strong>Disclaimer:</strong> CosmicCat is a community-driven meme coin with the additional goal of funding space education and exploration. The coin is for entertainment and educational purposes only. Cryptocurrency investments are volatile and high risk in nature. Don't invest more than you can afford to lose.</p>
+            </div>
+            
+            <p>&copy; 2025 CosmicCat. All rights reserved. To the moon! 🚀</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Create stars background
+        function createStars() {
+            const stars = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                stars.appendChild(star);
+            }
+        }
+        
+        // Countdown timer
+        function updateCountdown() {
+            const now = new Date();
+            const targetDate = new Date();
+            targetDate.setDate(now.getDate() + 3);
+            targetDate.setHours(now.getHours() + 12);
+            
+            const timeRemaining = targetDate - now;
+            
+            const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '00');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '00');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '00');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '00');
+        }
+        
+        // Simple animation for meme elements
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            
+            const memes = document.querySelectorAll('.meme-element');
+            memes.forEach(meme => {
+                // Random rotation
+                meme.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
+            });
+            
+            // Add floating animation to buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => {
+                btn.classList.add('floating');
+            });
+            
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            menuToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('show');
+            });
+            
+            // Animate mission progress
+            const progressBar = document.getElementById('missionProgress');
+            const missionText = document.getElementById('missionText');
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 1;
+                progressBar.style.width = progress + '%';
+                if (progress >= 65) {
+                    clearInterval(interval);
+                }
+            }, 50);
+            
+            // Start countdown
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        });
+        
+        // Function to copy contract address
+        function copyContract() {
+            const contractAddress = "C0SM1CC4T5oL4n4C0ntr4c7Addr355";
+            navigator.clipboard.writeText(contractAddress).then(() => {
+                alert("Contract address copied to clipboard!");
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+        
+        // Function for CosmicCat click
+        function buyNow() {
+            document.querySelector('.btn').style.animation = 'pulse 0.5s infinite alternate';
+            setTimeout(() => {
+                document.querySelector('.btn').style.animation = '';
+            }, 2000);
+            
+            // Scroll to buy section
+            document.getElementById('how-to-buy').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
